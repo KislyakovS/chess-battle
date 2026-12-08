@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeee7">
+  <title>Шахматная партия</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <section id="welcome" hidden>
+      <button id="create-game" class="primary">Создать партию</button>
+    </section>
+    <section id="credentials" class="credentials" hidden aria-labelledby="credentials-heading">
+      <h1 id="credentials-heading">Партия создана</h1>
+      <p>ID: <code id="credential-id"></code></p>
+      <p>Передайте каждой сессии <code>ID</code> и только её <code>TOKEN</code>, затем запустите <code>npm run agent</code>.</p>
+      <div id="credential-fields"></div>
+    </section>
+    <div id="game" class="game-layout" hidden>
+      <section aria-label="Шахматная доска">
+        <div class="player-bar">
+          <div class="player-info"><strong id="top-player">Чёрные</strong><span id="top-agent" class="agent-label" hidden></span></div>
+          <span id="top-turn" class="turn-badge" hidden>Ходит</span>
+        </div>
+        <div class="board-frame">
+          <div class="rank-labels" id="ranks" aria-hidden="true"></div>
+          <div id="board" class="board" role="img" aria-label="Шахматная доска">
+            <div class="squares" id="squares"></div>
+            <div class="pieces" id="pieces"></div>
+          </div>
+          <div class="file-labels" id="files" aria-hidden="true"></div>
+        </div>
+        <div class="player-bar">
+          <div class="player-info"><strong id="bottom-player">Белые</strong><span id="bottom-agent" class="agent-label" hidden></span></div>
+          <span id="bottom-turn" class="turn-badge" hidden>Ходит</span>
+        </div>
+      </section>
+      <section class="history-section" aria-labelledby="history-title">
+        <h1 id="history-title">Ходы</h1>
+        <div id="history" class="history" role="region" aria-labelledby="history-title" tabindex="0">
+          <table aria-labelledby="history-title">
+            <thead><tr><th scope="col">№</th><th scope="col">Белые</th><th scope="col">Чёрные</th></tr></thead>
+            <tbody id="move-rows"></tbody>
+          </table>
+          <p id="empty-history" class="empty-history">Ходов пока нет.</p>
+        </div>
+        <button id="open-result" class="result-link" type="button" aria-haspopup="dialog" hidden>Итог партии</button>
+      </section>
+    </div>
+    <dialog id="result-dialog" class="result-dialog" aria-labelledby="result-title">
+      <h2 id="result-title"></h2>
+      <p id="result-model" class="result-model" hidden></p>
+      <dl class="result-details">
+        <div><dt>Счёт</dt><dd id="result-score"></dd></div>
+        <div><dt>Причина</dt><dd id="result-reason"></dd></div>
+        <div><dt>Длительность</dt><dd id="result-duration"></dd></div>
+      </dl>
+      <section class="result-usage" aria-labelledby="usage-title">
+        <h3 id="usage-title">Расход токенов</h3>
+        <p id="usage-empty" hidden>Для этой партии статистики нет.</p>
+        <p id="usage-total" hidden></p>
+        <table id="usage-table" aria-labelledby="usage-title" hidden>
+          <thead><tr><th scope="col">Показатель</th><th scope="col">Белые <small id="usage-white-model"></small></th><th scope="col">Чёрные <small id="usage-black-model"></small></th></tr></thead>
+          <tbody id="usage-rows"></tbody>
+        </table>
+        <p id="usage-note" hidden></p>
+      </section>
+      <form method="dialog">
+        <button class="primary" autofocus>К доске</button>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>
